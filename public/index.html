@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nova Market | AI Marketplace</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="top-nav">
+        <div class="logo">Nova Market</div>
+        <button class="cta">Launch Seller Console</button>
+      </nav>
+      <div class="hero-content">
+        <h1>Put Your Brand First in the AI-Run Marketplace</h1>
+        <p>
+          Nova Market flips the traditional marketplace model by giving sellers a
+          first-class spotlight. Our AI concierge Scout introduces your products
+          to shoppers before anything else.
+        </p>
+        <div class="hero-actions">
+          <button class="cta primary">Book a Demo</button>
+          <button class="cta ghost">Browse Featured Brands</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h2>AI Spotlight Placement</h2>
+        <p>
+          Tell us about your newest product launch and Scout will craft a
+          tailored showcase to put you at the top.
+        </p>
+        <form id="scout-form">
+          <label for="scout-input">What should we highlight?</label>
+          <textarea
+            id="scout-input"
+            name="prompt"
+            rows="4"
+            placeholder="e.g. Sustainable athleisure line for spring drops"
+            required
+          ></textarea>
+          <button type="submit" class="cta primary full">Generate Spotlight</button>
+        </form>
+        <div id="scout-response" class="scout-response" hidden>
+          <div class="loader" id="scout-loader" hidden></div>
+          <article id="scout-output"></article>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section features">
+        <h2>Built for Sellers Who Lead</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Instant AI Placement</h3>
+            <p>
+              Scout analyses your catalog and pushes your hero product to the
+              top of every relevant shopper journey.
+            </p>
+          </div>
+          <div class="feature-card">
+            <h3>Marketplace Intelligence</h3>
+            <p>
+              Track category momentum, price gaps, and competitor launches with
+              live AI narratives—not static charts.
+            </p>
+          </div>
+          <div class="feature-card">
+            <h3>Relationship Commerce</h3>
+            <p>
+              Unlock personalized bundles and stories that connect your brand to
+              every shopper segment.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section spotlight">
+        <div class="section-header">
+          <h2>Featured Brands This Week</h2>
+          <button class="cta ghost">View all partnerships</button>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <span class="badge">Top Placement</span>
+            <h3>Solaris Audio</h3>
+            <p>
+              Immersive smart speakers with adaptive soundstage technology for
+              open lofts and studio apartments.
+            </p>
+          </article>
+          <article class="product-card">
+            <span class="badge">AI Curated</span>
+            <h3>Lumen Pantry</h3>
+            <p>
+              Chef-designed meal kits optimized for nutrition profiles and
+              sustainable sourcing.
+            </p>
+          </article>
+          <article class="product-card">
+            <span class="badge">Trending</span>
+            <h3>Stride Labs</h3>
+            <p>
+              Performance footwear that adapts to your gait using modular
+              support pods and recycled materials.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section stats">
+        <div class="stats-card">
+          <h2>Why Sellers Switch to Nova Market</h2>
+          <ul>
+            <li><strong>92%</strong> experience higher launch visibility in the first week.</li>
+            <li><strong>3.4x</strong> faster time-to-cart for spotlighted products.</li>
+            <li><strong>60+</strong> AI-crafted narratives shipped for each catalog.</li>
+          </ul>
+        </div>
+        <div class="video-card">
+          <div class="video-placeholder">Play Launch Story</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <h3>Ready to be the first result?</h3>
+        <p>Join a marketplace where AI advocacy is built for the seller.</p>
+      </div>
+      <button class="cta primary">Talk to Scout</button>
+    </footer>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
