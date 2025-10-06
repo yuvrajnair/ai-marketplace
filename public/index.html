@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nova Wardrobe | AI Fashion Marketplace</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="top-nav">
+        <div class="logo">Nova Wardrobe</div>
+        <div class="nav-actions">
+          <button class="cta ghost">Explore Lookbook</button>
+          <button class="cta">Launch Stylist Console</button>
+        </div>
+      </nav>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-tag">AI-powered fashion marketplace for the 30–40 set</p>
+          <h1>Chat your next look into reality</h1>
+          <p class="hero-lede">
+            Nova Wardrobe blends personal styling, realistic try-ons, and instant checkout into a single conversational
+            experience. Ask for a vibe, upload your photo, or browse AI-generated models that look like you — the stylist
+            handles the rest.
+          </p>
+          <ul class="hero-highlights">
+            <li><strong>Visual try-on modes</strong> for fit, style, and mood in one tap.</li>
+            <li><strong>Price clarity &amp; reviews</strong> so you know how it feels after five washes.</li>
+            <li><strong>Checkout-ready replies</strong> with shipping windows and payment options.</li>
+          </ul>
+          <div class="hero-cta">
+            <button class="cta primary">See a tailored demo</button>
+            <button class="cta ghost">Why shoppers love it</button>
+          </div>
+        </div>
+        <aside class="chat-panel" aria-live="polite">
+          <header class="chat-header">
+            <div>
+              <span class="chat-kicker">Nova Stylist</span>
+              <h2>Your AI wardrobe concierge</h2>
+            </div>
+            <div class="chat-status">
+              <span class="status-dot"></span>Online
+            </div>
+          </header>
+          <div class="chat-thread" id="chat-thread">
+            <div class="bubble bubble--assistant">
+              <p>
+                Hey! I match outfits to your body type, vibe, and calendar. Ask for a Sunday brunch fit or drop a selfie to
+                see looks on you instantly.
+              </p>
+              <ul>
+                <li>Toggle fit, style, and mood views</li>
+                <li>Preview 2–3 alternatives with pricing and delivery ETA</li>
+                <li>Checkout without leaving the chat</li>
+              </ul>
+            </div>
+          </div>
+          <div class="quick-prompts" aria-label="Popular requests">
+            <button type="button" class="chip" data-prompt="Need a relaxed linen shirt look for Sunday brunch under ₹3000">Brunch linen</button>
+            <button type="button" class="chip" data-prompt="Show me a smart casual blazer for hybrid office days in navy">Hybrid office</button>
+            <button type="button" class="chip" data-prompt="Create a date-night outfit with monochrome layers and loafers">Date night</button>
+          </div>
+          <form id="stylist-form" class="chat-form">
+            <label class="visually-hidden" for="stylist-input">Ask Nova Stylist</label>
+            <textarea
+              id="stylist-input"
+              name="prompt"
+              rows="2"
+              placeholder="Ask for a vibe, upload notes, or request an alternative..."
+              required
+            ></textarea>
+            <div class="form-actions">
+              <div id="chat-loader" class="typing-indicator" hidden>
+                <span></span><span></span><span></span>
+              </div>
+              <button type="submit" class="cta primary">Send</button>
+            </div>
+          </form>
+        </aside>
+      </div>
+    </header>
+
+    <main>
+      <section class="section section--features">
+        <header class="section-heading">
+          <p class="eyebrow">Designed for real life wardrobes</p>
+          <h2>The stylist shows, tells, and helps you decide</h2>
+        </header>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Instant visual try-on</h3>
+            <p>
+              Upload a photo or choose a realistic model match to view outfits in Fit, Style, and Mood modes. Watch sleeves,
+              hemline, and layering change in real time.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>AI-curated fit suggestions</h3>
+            <p>
+              Describe your plan — “smart but comfortable for a Sunday lunch” — and get linen and cotton blends tuned to your
+              climate, budget, and calendar.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Dynamic chat filters</h3>
+            <p>
+              No more dropdowns. Ask for under ₹2000, add navy tones, or make it office ready — the stylist regenerates looks
+              instantly.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Price &amp; trust signals</h3>
+            <p>
+              See value comparisons, real buyer callouts, care notes, and return policy snapshots before you hit pay.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--visuals">
+        <header class="section-heading">
+          <p class="eyebrow">See the vibe before you buy</p>
+          <h2>Every reply feels like scrolling your own lookbook</h2>
+        </header>
+        <div class="visual-grid">
+          <article class="visual-card">
+            <h3>Fit view</h3>
+            <p>Check drape, sleeve length, and waist break on AI models that mirror your proportions.</p>
+          </article>
+          <article class="visual-card">
+            <h3>Style view</h3>
+            <p>Preview styling suggestions — from sneakers to layering pieces — without hunting product pages.</p>
+          </article>
+          <article class="visual-card">
+            <h3>Mood view</h3>
+            <p>Switch the atmosphere to office, brunch, or night out and watch the lighting and pose adapt.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--split">
+        <div class="split-card">
+          <div>
+            <h2>Checkout-ready conversations</h2>
+            <p>
+              Alternatives, delivery windows, payment methods, and trust badges arrive inside the chat. Tap once to choose
+              UPI, credit, COD, or EMI and lock your delivery slot.
+            </p>
+            <ul class="split-list">
+              <li>Real-time inventory &amp; delivery estimates by city</li>
+              <li>Worth-it score based on quality, durability, and care</li>
+              <li>Fabric origin, sustainability, and post-wash previews</li>
+            </ul>
+          </div>
+          <div class="split-card__meta">
+            <div>
+              <span class="stat">92%</span>
+              <p>feel more confident buying outfits after a single chat session.</p>
+            </div>
+            <div>
+              <span class="stat">2.8x</span>
+              <p>faster path to purchase compared to standard product listings.</p>
+            </div>
+            <div>
+              <span class="stat">4.7★</span>
+              <p>average rating for try-on accuracy from early members.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--how">
+        <header class="section-heading">
+          <p class="eyebrow">How Nova Wardrobe flows</p>
+          <h2>From inspiration to delivery in minutes</h2>
+        </header>
+        <ol class="timeline">
+          <li>
+            <h3>Chat the vibe</h3>
+            <p>Tell Nova Stylist about the event, climate, and comfort level. The AI learns your taste with every request.</p>
+          </li>
+          <li>
+            <h3>See it on you</h3>
+            <p>Toggle fit, style, and mood visuals on your body twin or upload a photo for hyper-realistic try-on.</p>
+          </li>
+          <li>
+            <h3>Check the details</h3>
+            <p>
+              Review size guidance, fabric feel, reviews, sustainability callouts, and delivery ETA without leaving the
+              thread.
+            </p>
+          </li>
+          <li>
+            <h3>Checkout &amp; track</h3>
+            <p>Pick your payment method, lock a delivery window, and get proactive updates directly in the conversation.</p>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-copy">
+        <h2>Ready to see yourself in the look?</h2>
+        <p>Launch Nova Stylist and let the marketplace put you — and your vibe — first.</p>
+      </div>
+      <div class="footer-actions">
+        <button class="cta primary">Start a styling session</button>
+        <button class="cta ghost">View member stories</button>
+      </div>
+    </footer>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
