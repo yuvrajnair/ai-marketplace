@@ -1,6 +1,6 @@
-# Nova Market
+# Nova Wardrobe
 
-Nova Market is an AI-first marketplace landing experience built to put sellers front-and-center. The web app highlights featured brands and offers an OpenAI-powered concierge called **Scout** that crafts custom spotlight placements for new product ideas.
+Nova Wardrobe is an AI-powered fashion marketplace that lets shoppers aged 30–40 discover and buy outfits through a conversational stylist. The experience combines realistic try-ons, curated alternatives, and checkout-ready recommendations in a single interface.
 
 ## Getting Started
 
@@ -16,7 +16,7 @@ Nova Market is an AI-first marketplace landing experience built to put sellers f
    echo "OPENAI_API_KEY=your_key" > .env
    ```
 
-   > Without a key, Scout now returns a sample spotlight so you can demo the site instantly.
+   > Without a key, the stylist returns a rich sample response so you can demo the flow instantly.
 
 3. Start the development server:
 
@@ -24,7 +24,7 @@ Nova Market is an AI-first marketplace landing experience built to put sellers f
    npm run start
    ```
 
-   On Windows, use `npm run dev` for the same server with development-friendly environment variables handled via `cross-env`.
+   On Windows, you can run `npm run dev` for the same server with cross-platform environment variables handled via `cross-env`.
 
    The site will be available at [http://localhost:3000](http://localhost:3000).
 
@@ -33,17 +33,24 @@ Nova Market is an AI-first marketplace landing experience built to put sellers f
 ```
 .
 ├── public
-│   ├── app.js          # Front-end interactions and AI concierge requests
-│   ├── index.html      # Marketplace landing page
-│   └── styles.css      # Styling for the experience
-├── server.js           # Express server with OpenAI API integration
+│   ├── app.js          # Front-end chat experience and stylist requests
+│   ├── index.html      # Landing page and chat UI
+│   └── styles.css      # Styling for the Nova Wardrobe experience
+├── server.js           # Express server with OpenAI integration + sample fallback
 ├── package.json
 └── README.md
 ```
 
-## AI Concierge
+## AI Stylist Endpoint
 
-The `/api/ai-scout` endpoint proxies requests to OpenAI's Responses API using the `gpt-4.1-mini` model. When no API key is configured the server returns a high-quality sample response and logs a warning so the experience still feels complete while you collect credentials.
+The `/api/ai-stylist` endpoint powers the conversational marketplace. It accepts a chat history payload and responds with Markdown-formatted sections covering:
+
+- Spotlight outfit with Fit, Style, and Mood views
+- 2–3 curated alternatives
+- Delivery ETA and payment options
+- Review highlights, care notes, and origin details
+
+When no API key is configured, the server returns a detailed sample response and logs a warning so the experience still feels complete.
 
 ## License
 

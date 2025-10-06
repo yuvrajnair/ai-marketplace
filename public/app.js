@@ -1,85 +1,146 @@
-const form = document.querySelector('#scout-form');
-const responseWrapper = document.querySelector('#scout-response');
-const loader = document.querySelector('#scout-loader');
-const output = document.querySelector('#scout-output');
+const form = document.querySelector('#stylist-form');
+const input = document.querySelector('#stylist-input');
+const thread = document.querySelector('#chat-thread');
+const loader = document.querySelector('#chat-loader');
+const quickPrompts = document.querySelectorAll('.quick-prompts [data-prompt]');
 
-const toggleLoading = (isLoading) => {
-  if (isLoading) {
-    loader.hidden = false;
-    output.hidden = true;
-    responseWrapper.hidden = false;
-  } else {
-    loader.hidden = true;
-    output.hidden = false;
-  }
-};
+const conversation = [];
 
-const renderMarkdown = (text) => {
-  const formatted = text
-    .split('\n\n')
+const escapeHtml = (text = '') =>
+  String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+const formatInline = (text = '') =>
+  escapeHtml(text)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`(.+?)`/g, '<code>$1</code>');
+
+const renderMarkdown = (text = '') => {
+  const blocks = text.trim().split(/\n{2,}/);
+
+  const html = blocks
     .map((block) => {
-      if (block.startsWith('- ')) {
-        const items = block
-          .split('\n')
-          .map((line) => `<li>${line.replace(/^-\s*/, '')}</li>`) // remove leading hyphen
+      if (!block.trim()) return '';
+      const trimmed = block.trim();
+
+      if (/^###\s+/.test(trimmed)) {
+        return `<h4>${formatInline(trimmed.replace(/^###\s+/, ''))}</h4>`;
+      }
+
+      if (/^##\s+/.test(trimmed)) {
+        return `<h3>${formatInline(trimmed.replace(/^##\s+/, ''))}</h3>`;
+      }
+
+      if (/^\d+\.\s+/.test(trimmed)) {
+        const items = trimmed
+          .split(/\n/)
+          .map((line) => line.trim())
+          .filter(Boolean)
+          .map((line) => line.replace(/^\d+\.\s+/, ''))
+          .map((line) => `<li>${formatInline(line)}</li>`)
+          .join('');
+        return `<ol>${items}</ol>`;
+      }
+
+      if (/^-\s+/.test(trimmed) || /^\*\s+/.test(trimmed)) {
+        const items = trimmed
+          .split(/\n/)
+          .map((line) => line.trim())
+          .filter(Boolean)
+          .map((line) => line.replace(/^[-*]\s+/, ''))
+          .map((line) => `<li>${formatInline(line)}</li>`)
           .join('');
         return `<ul>${items}</ul>`;
       }
 
-      if (block.includes(':') && !block.includes('\n')) {
-        const [title, detail] = block.split(':');
-        return `<p><strong>${title.trim()}:</strong> ${detail.trim()}</p>`;
-      }
-
-      if (block.startsWith('##')) {
-        return `<h3>${block.replace(/^##\s*/, '')}</h3>`;
-      }
-
-      if (block.startsWith('**') && block.endsWith('**')) {
-        return `<h3>${block.replace(/\*\*/g, '')}</h3>`;
-      }
-
-      return `<p>${block}</p>`;
+      return `<p>${formatInline(trimmed).replace(/\n/g, '<br />')}</p>`;
     })
     .join('');
 
-  return formatted;
+  return html || '<p>No details provided.</p>';
 };
+
+const scrollToBottom = () => {
+  thread.scrollTop = thread.scrollHeight;
+};
+
+const addMessage = (role, content, options = {}) => {
+  const bubble = document.createElement('div');
+  bubble.className = `bubble bubble--${role}`;
+  if (options.error) {
+    bubble.classList.add('bubble--error');
+  }
+  bubble.innerHTML = role === 'user' ? `<p>${formatInline(content)}</p>` : renderMarkdown(content);
+  thread.appendChild(bubble);
+  scrollToBottom();
+};
+
+const setLoading = (isLoading) => {
+  loader.hidden = !isLoading;
+};
+
+quickPrompts.forEach((button) => {
+  button.addEventListener('click', () => {
+    const prompt = button.dataset.prompt;
+    if (!prompt) return;
+    input.value = prompt;
+    input.focus();
+  });
+});
 
 form?.addEventListener('submit', async (event) => {
   event.preventDefault();
-  const formData = new FormData(form);
-  const prompt = formData.get('prompt');
+  const prompt = input.value.trim();
+  if (!prompt) return;
 
-  toggleLoading(true);
-  output.innerHTML = '';
+  addMessage('user', prompt);
+  conversation.push({ role: 'user', content: prompt });
+  input.value = '';
+  input.style.height = '';
+  setLoading(true);
 
   try {
-    const response = await fetch('/api/ai-scout', {
+    const response = await fetch('/api/ai-stylist', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt })
+      body: JSON.stringify({ messages: conversation })
     });
 
     if (!response.ok) {
       const { error } = await response.json();
-      throw new Error(error || 'Something went wrong.');
+      throw new Error(error || 'The stylist is unavailable.');
     }
 
     const data = await response.json();
     const { message } = data;
 
-    output.innerHTML = renderMarkdown(message || 'Scout could not craft a response.');
-    responseWrapper.hidden = false;
+    if (message) {
+      conversation.push({ role: 'assistant', content: message });
+      addMessage('assistant', message);
+    } else {
+      throw new Error('The stylist returned an empty response.');
+    }
   } catch (error) {
-    output.innerHTML = `<p class="error">${error.message}</p>`;
-    responseWrapper.hidden = false;
+    addMessage('assistant', error.message, { error: true });
   } finally {
-    toggleLoading(false);
+    setLoading(false);
   }
 });
 
-const productCards = document.querySelectorAll('.product-card');
-productCards.forEach((card, index) => {
-  card.style.animationDelay = `${index * 80}ms`;
+// Auto-grow textarea for comfortable typing
+const autoResize = (element) => {
+  element.style.height = 'auto';
+  element.style.height = `${Math.min(element.scrollHeight, 180)}px`;
+};
+
+input?.addEventListener('input', () => autoResize(input));
+
+// Animate chat bubbles on load for subtle polish
+const initialBubbles = thread.querySelectorAll('.bubble');
+initialBubbles.forEach((bubble, index) => {
+  bubble.style.animationDelay = `${index * 80}ms`;
 });

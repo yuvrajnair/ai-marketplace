@@ -18,9 +18,9 @@ const escapeForMarkdown = (text = '') =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 
-const SAMPLE_SCOUT_RESPONSE = (prompt) => {
-  const safePrompt = escapeForMarkdown(prompt?.trim() || 'Your product idea');
-  return `### Scout Spotlight\n\n**What we're exploring**\n\n- ${safePrompt}\n\n**Why it could win**\n\n- Emerging demand from AI-personalized buyers\n- Space for differentiated brand stories\n- Early mover advantage with Nova Market merchandising\n\n**Next steps**\n\n- Package hero imagery and value prop\n- Share early adopter incentives\n- Submit your seller profile for fast-track review`;
+const SAMPLE_STYLIST_RESPONSE = (prompt) => {
+  const safePrompt = escapeForMarkdown(prompt?.trim() || 'a new look');
+  return `### Spotlight Look\n\n**You asked for**\n- ${safePrompt}\n\n**Instant try-on**\n- Fit view: relaxed shoulders, tapered waist and a mid-hip fall\n- Style view: layered with cropped chinos, white low-top sneakers, tan leather band watch\n- Mood view: dial from Sunday brunch to early-evening drinks with a linen blazer overlay\n\n**Smart alternatives**\n1. BreezeTone linen shirt in seafoam — breathable weave, pairs with muted chinos\n2. Driftwood cotton-linen band collar — sharper collar stand, slim through the torso\n3. Clay & Co. dobby weave shirt — subtle texture for date-night polish\n\n**Delivery & payment**\n- Ships within 2-4 days to metro cities (free express for members)\n- Pay with UPI, major credit cards, COD or 3-month interest-free EMI\n\n**Review pulse**\n- 94% say the color stays true after 10 washes\n- If you flex between M and L, choose L — gentle shrink on first wash\n\n**Care & credibility**\n- Organic linen spun in Kochi, stitched in a certified fair-wage unit\n- Cold machine wash, air dry recommended\n\nNeed me to build the full look or show it on a different body type?`;
 };
 
 const getOpenAIClient = () => {
@@ -31,18 +31,38 @@ const getOpenAIClient = () => {
   return new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 };
 
-app.post('/api/ai-scout', async (req, res) => {
-  const { prompt } = req.body || {};
+const normalizeMessages = (body = {}) => {
+  const { messages, prompt } = body;
 
-  if (!prompt || !prompt.trim()) {
-    return res.status(400).json({ error: 'Please provide a product or need to explore.' });
+  if (Array.isArray(messages) && messages.length > 0) {
+    return messages
+      .filter((entry) => entry?.role && entry?.content)
+      .map((entry) => ({
+        role: entry.role,
+        content: typeof entry.content === 'string' ? entry.content : String(entry.content || '')
+      }));
   }
 
+  if (prompt && prompt.trim()) {
+    return [{ role: 'user', content: prompt.trim() }];
+  }
+
+  return [];
+};
+
+const handleStylistRequest = async (req, res) => {
+  const chatMessages = normalizeMessages(req.body);
+
+  if (!chatMessages.length) {
+    return res.status(400).json({ error: 'Please tell the stylist what you are looking for.' });
+  }
+
+  const lastMessage = chatMessages[chatMessages.length - 1]?.content || '';
   const client = getOpenAIClient();
 
   if (!client) {
-    console.warn('OpenAI API key not found. Returning sample response.');
-    return res.json({ message: SAMPLE_SCOUT_RESPONSE(prompt) });
+    console.warn('OpenAI API key not found. Returning sample stylist response.');
+    return res.json({ message: SAMPLE_STYLIST_RESPONSE(lastMessage) });
   }
 
   try {
@@ -52,28 +72,29 @@ app.post('/api/ai-scout', async (req, res) => {
         {
           role: 'system',
           content:
-            'You are Scout, an expert AI marketplace concierge that spots high-potential products and sellers. Give concise, upbeat recommendations with headlines and bullet points.'
+            'You are Nova Stylist, an AI fashion concierge for 30-40 year olds. Respond like a personal stylist inside a conversational marketplace. For every reply, give: 1) a spotlight outfit with Fit, Style, and Mood views, 2) 2-3 curated alternatives, 3) delivery window and payment options, 4) review highlights and care/origin notes. Use short markdown sections with headings and bullet lists so the UI can render clean cards.'
         },
-        {
-          role: 'user',
-          content: prompt
-        }
+        ...chatMessages
       ]
     });
 
     const message = response.output_text?.trim();
 
     if (!message) {
-      return res.status(502).json({ error: 'The AI returned an empty response. Try again.' });
+      return res.status(502).json({ error: 'The stylist returned an empty response. Try again.' });
     }
 
     return res.json({ message });
   } catch (error) {
-    console.error('AI Scout error:', error);
-    const message = error?.response?.data?.error?.message || 'We could not reach the AI concierge. Please try again soon.';
+    console.error('AI Stylist error:', error);
+    const message =
+      error?.response?.data?.error?.message || 'We could not reach the AI stylist. Please try again soon.';
     return res.status(502).json({ error: message });
   }
-});
+};
+
+app.post('/api/ai-stylist', handleStylistRequest);
+app.post('/api/ai-scout', handleStylistRequest);
 
 app.listen(port, () => {
   console.log(`AI Marketplace running at http://localhost:${port}`);
